@@ -1,0 +1,121 @@
+# Example config for Kimi Code CLI — merge these sections into ~/.kimi-code/config.toml
+# Do NOT copy provider/model/services entries from your own file into a repo:
+# they are auto-populated by `kimi` login and contain local OAuth storage keys.
+
+# Budget-friendly defaults: 256k-context model, low thinking effort.
+default_model = "kimi-code/k3-256k"
+default_permission_mode = "yolo"  # safe only together with the deny rules below
+
+[thinking]
+enabled = true
+effort = "low"
+
+# Safety net for yolo mode: destructive commands always require a human.
+# Adjust the list to your taste; each rule denies a Bash pattern.
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git push*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git rebase*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git filter-branch*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git update-ref -d*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git reset --hard*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git clean -f*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git checkout --*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git stash*drop*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git stash*clear*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*git branch -D*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*rm -rf*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*rm -fr*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*shred*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*wipefs*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*mkfs*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*dd of=*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*sudo*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*shutdown*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*reboot*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*poweroff*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*systemctl*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*killall*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*docker rm*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*docker rmi*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*docker volume rm*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*docker system prune*)"
+
+[[permission.rules]]
+decision = "deny"
+pattern = "Bash(*docker compose down*)"
