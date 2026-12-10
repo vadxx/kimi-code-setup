@@ -19,6 +19,6 @@ Then merge `config.example.toml` into `~/.kimi-code/config.toml` by hand (don't 
 
 - `AGENTS.md` — global rules (~20 lines, loaded every session): concise replies, output filtering, subagent policy, code style, test-first.
 - `skills/` — loaded only when triggered: `commit`, `review`, `research`.
-- `config.example.toml` — budget defaults (256k model, low thinking effort) + deny-list that makes `yolo` safe.
+- `config.example.toml` — budget defaults (256k model, low thinking effort), disabled unused tool schemas (AgentSwarm, Cron*) to trim startup tokens, + deny-list that makes `yolo` safe.
 
 English on purpose: instructions in English tokenize noticeably cheaper than non-Latin scripts, and `AGENTS.md` rides along with every prompt. No always-on hooks — that's what makes plugin packs expensive.

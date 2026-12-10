@@ -31,6 +31,10 @@ capabilities = ["thinking", "image_in", "tool_use"]
 max_context_size = 200000
 default_effort = "low"
 
+# Drop unused tool schemas from every prompt (~1k tokens saved per session).
+[tools]
+disabled = ["AgentSwarm", "CronCreate", "CronList", "CronDelete"]
+
 # Safety net for yolo mode: destructive commands always require a human.
 # Adjust the list to your taste; each rule denies a Bash pattern.
 [[permission.rules]]
