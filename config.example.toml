@@ -19,6 +19,18 @@ default_model = "kimi-code/k3-256k"
 default_effort = "low"
 models = { "kimi-code/k3-256k" = "256k-context model for subagents: exploration, review, monitoring summaries." }
 
+[providers.zai]
+type = "openai"
+base_url = "https://api.z.ai/api/coding/paas/v4"
+api_key_env = "ZAI_CODING_API_KEY"
+
+[models."zai/glm-5.4"]
+provider = "zai"
+model = "glm-5.4"
+capabilities = ["thinking", "image_in", "tool_use"]
+max_context_size = 200000
+default_effort = "low"
+
 # Safety net for yolo mode: destructive commands always require a human.
 # Adjust the list to your taste; each rule denies a Bash pattern.
 [[permission.rules]]
