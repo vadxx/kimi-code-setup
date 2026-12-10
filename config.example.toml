@@ -3,12 +3,21 @@
 # they are auto-populated by `kimi` login and contain local OAuth storage keys.
 
 # Budget-friendly defaults: 256k-context model, low thinking effort.
-default_model = "kimi-code/k3-256k"
+default_model = "kimi-code/kimi-for-coding"
 default_permission_mode = "yolo"  # safe only together with the deny rules below
 
 [thinking]
 enabled = true
 effort = "low"
+
+[models."kimi-code/kimi-for-coding".overrides]
+default_effort = "low"
+max_context_size = 262144
+
+[secondary_model]
+default_model = "kimi-code/k3-256k"
+default_effort = "low"
+models = { "kimi-code/k3-256k" = "256k-context model for subagents: exploration, review, monitoring summaries." }
 
 # Safety net for yolo mode: destructive commands always require a human.
 # Adjust the list to your taste; each rule denies a Bash pattern.

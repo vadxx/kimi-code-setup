@@ -19,4 +19,10 @@
 - Don't edit vendored code; never open issues/PRs in upstream repos.
 
 ## Session hygiene
-- Between independent tasks suggest `/new`; first make sure important state is saved to project files.
+- Suggest `/new` proactively when a task lands or the session drags on (not mid-debugging). Save state to project files first; attach a 2-sentence kickoff hint: goal + state, pointing to a doc or commit. On an explicit handoff request, just give the hint.
+- Before running a command, estimate its duration; anything expected over ~5 min is a "long run" — follow the Quota rules (detached + `timeout`, no live watching).
+- One session = one task: no pending work — write the handoff state and tell the user to `/new`; never idle "just in case".
+
+## Quota
+- Anything expected to run >~5 min: start detached with an external `timeout`, never watch live (if asked — poll <=1/60 s, <=5 polls, one-line status) and stop it yourself once it overruns; once a session passes ~50% of the model window or ~1 h of work, offer to compact or `/new` with a handoff hint instead of burning quota on a bloated context.
+- Long reruns (expected >5 min): default to deferring or shrinking the goal, not to running; run in-session only as an explicit opt-in after a one-line "no cheaper equivalent exists" statement — a repro/ETA/checkpoint alone never justifies the run.
