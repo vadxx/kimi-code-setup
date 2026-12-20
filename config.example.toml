@@ -2,22 +2,41 @@
 # Do NOT copy provider/model/services entries from your own file into a repo:
 # they are auto-populated by `kimi` login and contain local OAuth storage keys.
 
-# Budget-friendly defaults: 256k-context model, low thinking effort.
-default_model = "kimi-code/kimi-for-coding"
+# Budget-friendly defaults: use cheaper default 256k-context model, low thinking effort.
+default_model = "zai/glm-5.4"
 default_permission_mode = "yolo"  # safe only together with the deny rules below
 
 [thinking]
 enabled = true
 effort = "low"
 
+[models."kimi-code/kimi-for-coding"]
+provider = "kimi"
+model = "kimi-for-coding"
+capabilities = ["thinking", "image_in", "tool_use"]
+
+[models."kimi-code/k3.1-pro"]
+provider = "kimi"
+model = "k3.1-pro"
+capabilities = ["thinking", "image_in", "tool_use"]
+
 [models."kimi-code/kimi-for-coding".overrides]
-default_effort = "low"
 max_context_size = 262144
+default_effort = "low"
+
+[models."kimi-code/k3.1-pro".overrides]
+max_context_size = 262144
+default_effort = "low"
 
 [secondary_model]
-default_model = "kimi-code/k3-256k"
+default_model = "kimi-code/kimi-for-coding"
 default_effort = "low"
-models = { "kimi-code/k3-256k" = "256k-context model for subagents: exploration, review, monitoring summaries." }
+models = { "kimi-code/kimi-for-coding" = "exploration, monitoring", "kimi-code/k3.1-pro" = "code review, complex analysis" }
+
+[providers.kimi]
+type = "kimi"
+base_url = "https://api.kimi.ai/coding/v1"
+api_key_env = "KIMI_CODING_API_KEY"
 
 [providers.zai]
 type = "openai"
@@ -28,7 +47,7 @@ api_key_env = "ZAI_CODING_API_KEY"
 provider = "zai"
 model = "glm-5.4"
 capabilities = ["thinking", "image_in", "tool_use"]
-max_context_size = 200000
+max_context_size = 262144
 default_effort = "low"
 
 # Drop unused tool schemas from every prompt (~1k tokens saved per session).
