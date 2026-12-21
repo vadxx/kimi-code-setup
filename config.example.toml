@@ -3,35 +3,18 @@
 # they are auto-populated by `kimi` login and contain local OAuth storage keys.
 
 # Budget-friendly defaults: use cheaper default 256k-context model, low thinking effort.
-default_model = "zai/glm-5.4"
+default_model = "deepseek/deepseek-v4-flash"
 default_permission_mode = "yolo"  # safe only together with the deny rules below
 
 [thinking]
 enabled = true
 effort = "low"
-
-[models."kimi-code/kimi-for-coding"]
-provider = "kimi"
-model = "kimi-for-coding"
-capabilities = ["thinking", "image_in", "tool_use"]
-
-[models."kimi-code/k3.1-pro"]
-provider = "kimi"
-model = "k3.1-pro"
-capabilities = ["thinking", "image_in", "tool_use"]
-
-[models."kimi-code/kimi-for-coding".overrides]
-max_context_size = 262144
-default_effort = "low"
-
-[models."kimi-code/k3.1-pro".overrides]
-max_context_size = 262144
-default_effort = "low"
+keep = "all"
 
 [secondary_model]
-default_model = "kimi-code/kimi-for-coding"
+default_model = "deepseek/deepseek-v4-flash"
 default_effort = "low"
-models = { "kimi-code/kimi-for-coding" = "exploration, monitoring", "kimi-code/k3.1-pro" = "code review, complex analysis" }
+models = { "deepseek/deepseek-v4-flash" = "exploration, monitoring, code review, complex analysis", "kimi-code/kimi-for-coding" = "exploration, monitoring", "kimi-code/k3.1-pro" = "code review, complex analysis" }
 
 [providers.kimi]
 type = "kimi"
@@ -43,11 +26,61 @@ type = "openai"
 base_url = "https://api.z.ai/api/coding/paas/v4"
 api_key_env = "ZAI_CODING_API_KEY"
 
+[providers.deepseek]
+type = "openai"
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+
 [models."zai/glm-5.4"]
 provider = "zai"
 model = "glm-5.4"
 capabilities = ["thinking", "image_in", "tool_use"]
 max_context_size = 262144
+support_efforts = ["low", "high", "max"]
+default_effort = "low"
+
+[models."kimi/kimi-for-coding"]
+provider = "kimi"
+model = "kimi-for-coding"
+max_context_size = 1048576
+capabilities = [ "thinking", "always_thinking", "image_in", "video_in", "tool_use", "dynamically_loaded_tools" ]
+display_name = "K2.8 Preview"
+support_efforts = [ "low", "high", "max" ]
+default_effort = "max"
+
+[models."kimi-code/kimi-for-coding".overrides]
+max_context_size = 262144
+default_effort = "low"
+
+[models."kimi/k3.1-pro"]
+provider = "kimi"
+model = "k3.1-pro"
+max_context_size = 1048576
+capabilities = [ "thinking", "always_thinking", "image_in", "video_in", "tool_use", "dynamically_loaded_tools" ]
+display_name = "K3.1 Pro"
+support_efforts = [ "low", "high", "max" ]
+default_effort = "high"
+
+[models."kimi-code/k3.1-pro".overrides]
+max_context_size = 262144
+default_effort = "low"
+
+[models."deepseek/deepseek-v4-flash"]
+provider = "deepseek"
+model = "deepseek-v4-flash"
+display_name = "DeepSeek V4 Flash (256K, low)"
+max_context_size = 262144
+capabilities = ["thinking", "tool_use"]
+support_efforts = ["low", "high", "max"]
+default_effort = "low"
+
+[models."deepseek/deepseek-v4-pro"]
+provider = "deepseek"
+model = "deepseek-v4-pro"
+display_name = "DeepSeek V4 Pro (256K, low)"
+max_context_size = 262144
+capabilities = ["always_thinking", "tool_use", "image_in"]
+support_efforts = ["low", "high", "max"]
 default_effort = "low"
 
 # Drop unused tool schemas from every prompt (~1k tokens saved per session).
