@@ -2,7 +2,7 @@
 # Do NOT copy provider/model/services entries from your own file into a repo:
 # they are auto-populated by `kimi` login and contain local OAuth storage keys.
 
-# Budget-friendly defaults: use cheaper default 256k-context model, low thinking effort.
+# Budget-friendly defaults: use cheaper default 349k-context model, low thinking effort.
 default_model = "deepseek/deepseek-v4-flash"
 default_permission_mode = "yolo"  # safe only together with the deny rules below
 
@@ -35,7 +35,7 @@ api_key_env = "DEEPSEEK_API_KEY"
 provider = "zai"
 model = "glm-5.4"
 capabilities = ["thinking", "image_in", "tool_use"]
-max_context_size = 262144
+max_context_size = 349526
 support_efforts = ["low", "high", "max"]
 default_effort = "low"
 
@@ -49,7 +49,7 @@ support_efforts = [ "low", "high", "max" ]
 default_effort = "max"
 
 [models."kimi-code/kimi-for-coding".overrides]
-max_context_size = 262144
+max_context_size = 349526
 default_effort = "low"
 
 [models."kimi/k3.1-pro"]
@@ -62,14 +62,27 @@ support_efforts = [ "low", "high", "max" ]
 default_effort = "high"
 
 [models."kimi-code/k3.1-pro".overrides]
-max_context_size = 262144
+max_context_size = 349526
+default_effort = "low"
+
+[models."kimi/k3.2-flash"]
+provider = "kimi"
+model = "k3.2-flash"
+max_context_size = 1048576
+capabilities = [ "thinking", "always_thinking", "image_in", "video_in", "tool_use", "dynamically_loaded_tools" ]
+display_name = "K3.2 Flash"
+support_efforts = [ "low", "high", "max" ]
+default_effort = "high"
+
+[models."kimi/k3.2-flash".overrides]
+max_context_size = 349526
 default_effort = "low"
 
 [models."deepseek/deepseek-v4-flash"]
 provider = "deepseek"
 model = "deepseek-v4-flash"
-display_name = "DeepSeek V4 Flash (256K, low)"
-max_context_size = 262144
+display_name = "DeepSeek V4 Flash (349K, low)"
+max_context_size = 349526
 capabilities = ["thinking", "tool_use"]
 support_efforts = ["low", "high", "max"]
 default_effort = "low"
@@ -77,8 +90,8 @@ default_effort = "low"
 [models."deepseek/deepseek-v4-pro"]
 provider = "deepseek"
 model = "deepseek-v4-pro"
-display_name = "DeepSeek V4 Pro (256K, low)"
-max_context_size = 262144
+display_name = "DeepSeek V4 Pro (349K, low)"
+max_context_size = 349526
 capabilities = ["always_thinking", "tool_use", "image_in"]
 support_efforts = ["low", "high", "max"]
 default_effort = "low"
